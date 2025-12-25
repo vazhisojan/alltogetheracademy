@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AllTogether Academy – Study in Abroad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-dark: #050814;
+      --bg-darker: #02030a;
+      --bg-light: #f5f7ff;
+      --primary: #1e90ff;       /* Electric blue */
+      --primary-soft: #4aa3ff;
+      --accent: #00ffc8;
+      --text-main: #e9f1ff;
+      --text-muted: #a5b0c7;
+      --card-dark: #0b1022;
+      --card-light: #ffffff;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top left, #101631, var(--bg-darker));
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout helpers */
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top gradient glow background */
+    .page-bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(76, 151, 255, 0.26), transparent 55%),
+        radial-gradient(circle at 85% -10%, rgba(0, 255, 200, 0.15), transparent 50%),
+        linear-gradient(to bottom, #050814, #02030a);
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 8, 20, 0.95),
+        rgba(5, 8, 20, 0.8),
+        transparent
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #1e90ff);
+      position: relative;
+      box-shadow: 0 0 18px rgba(30, 144, 255, 0.8);
+      overflow: hidden;
+    }
+
+    /* Simple AI brain made with lines + dots */
+    .logo-icon::before,
+    .logo-icon::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: 55% 45% 55% 45%;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 0 6px rgba(0, 0, 0, 0.6),
+        0 0 12px rgba(0, 255, 200, 0.4);
+    }
+    .logo-icon::after {
+      inset: 32%;
+      border-radius: 50%;
+      border-color: rgba(0, 255, 200, 0.8);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-text span:first-child {
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .logo-text span:last-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      border: 1px solid rgba(0, 255, 200, 0.5);
+      background: radial-gradient(circle at top, rgba(0, 255, 200, 0.08), transparent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-cta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(0, 255, 200, 0.9);
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 40px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(30, 144, 255, 0.4);
+      background: rgba(5, 8, 20, 0.8);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--primary-soft);
+      margin-bottom: 16px;
+    }
+
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      box-shadow:
+        0 0 10px rgba(0, 255, 200, 0.9),
+        0 0 16px rgba(30, 144, 255, 0.6);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4vw, 42px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 20px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .hero-tag {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(9, 14, 35, 0.9);
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-pill);
+      padding: 10px 22px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), #4b9bff);
+      color: #050814;
+      box-shadow: 0 10px 26px rgba(30, 144, 255, 0.5);
+    }
+
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 8, 20, 0.7);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .hero-meta strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Hero visual: AI brain + code */
+    .hero-visual {
+      position: relative;
+      min-height: 260px;
+    }
+
+    .hero-panel {
+      position: relative;
+      background: radial-gradient(circle at top, #152144, #050814);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 18px 18px;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .hero-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-panel-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hero-panel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-panel-dot:nth-child(1) { background: #ff5f57; }
+    .hero-panel-dot:nth-child(2) { background: #febc2e; }
+    .hero-panel-dot:nth-child(3) { background: #28c840; }
+
+    .hero-panel-label {
+      font-family: monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-brain-orbit {
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 255, 200, 0.3);
+      transform: rotate(-8deg);
+    }
+
+    .hero-brain-core {
+      position: relative;
+      margin: 18px auto 10px;
+      width: 130px;
+      height: 130px;
+      border-radius: 40% 60% 45% 55%;
+      background:
+        radial-gradient(circle at 20% 0%, #ffffff, #d5f3ff, #1e90ff);
+      box-shadow:
+        0 0 36px rgba(30, 144, 255, 0.8),
+        0 0 62px rgba(0, 255, 200, 0.5);
+      overflow: hidden;
+    }
+
+    .hero-brain-core::before {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-brain-core::after {
+      content: "";
+      position: absolute;
+      inset: 26%;
+      border-radius: 50%;
+      background-image: radial-gradient(circle, rgba(5, 8, 20, 0.3) 1px, transparent 1px);
+      background-size: 8px 8px;
+      opacity: 0.9;
+    }
+
+    .hero-code-block {
+      margin-top: 10px;
+      background: rgba(3, 6, 20, 0.94);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: "Consolas", "Fira Code", monospace;
+      font-size: 11px;
+      color: #b6c4ff;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .code-comment { color: #6b7aa6; }
+    .code-keyword { color: #ffcb6b; }
+    .code-fn { color: #82aaff; }
+    .code-str { color: #c3e88d; }
+    .code-accent { color: #f78c6c; }
+
+    .hero-floating-stat {
+      position: absolute;
+      bottom: 16px;
+      right: 18px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(5, 8, 20, 0.9);
+      border: 1px solid rgba(0, 255, 200, 0.4);
+      font-size: 11px;
+      color: var(--text-muted);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-floating-stat strong {
+      display: block;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    /* Light section: Programs */
+    .section-light {
+      background: var(--bg-light);
+      color: #0a1024;
+      padding: 60px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #7b85a7;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #7b85a7;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-visual {
+        order: -1;
+      }
+      .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        display: none;
+      }
+      .program-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .program-card {
+      background: var(--card-light);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      box-shadow: 0 10px 24px rgba(4, 10, 35, 0.08);
+      border: 1px solid rgba(11, 17, 45, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program-chip {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #7b85a7;
+    }
+
+    .program-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0b1022;
+    }
+
+    .program-desc {
+      font-size: 13px;
+      color: #6b7696;
+    }
+
+    .program-meta {
+      font-size: 11px;
+      color: #9da6c0;
+      margin-top: auto;
+    }
+
+    .program-accent-bar {
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle at center, #1e90ff, transparent 70%);
+      opacity: 0.14;
+    }
+
+    .program-icon-pulse {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px rgba(30, 144, 255, 0.8);
+      opacity: 0.9;
+    }
+
+    .program-icon-pulse::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* Dark section: Placement */
+    .section-dark {
+      padding: 60px 0;
+      background: radial-gradient(circle at top right, #172042, #03030c);
+      color: var(--text-main);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card-dark {
+      background: var(--card-dark);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 18px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .step-index {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 255, 200, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .placement-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .metric {
+      background: rgba(3, 6, 20, 0.85);
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .flow-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .flow-diagram {
+      font-family: monospace;
+      font-size: 11px;
+      color: #b6c4ff;
+      background: rgba(3, 6, 20, 0.96);
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: pre-line;
+    }
+
+    /* Contact / footer */
+    .section-contact {
+      padding: 40px 0 26px;
+      background: #02030a;
+      color: #a3b0d2;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 30px;
+      align-items: start;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .contact-title {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #e8eeff;
+    }
+
+    .contact-sub {
+      font-size: 13px;
+      color: #7f8ab0;
+      margin-bottom: 12px;
+    }
+
+    .contact-item {
+      margin-bottom: 6px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #6c769a;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: #e8eeff;
+    }
+
+    .contact-pill {
+      margin-top: 16px;
+      border-radius: var(--radius-pill);
+      padding: 8px 12px;
+      border: 1px dashed rgba(0, 255, 200, 0.6);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+    }
+
+    .contact-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 255, 200, 0.9);
+    }
+
+    .footer-meta {
+      font-size: 11px;
+      color: #656f96;
+      margin-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+<div class="page-bg-glow"></div>
+<div class="page-wrap">
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="logo-block">
+          <div class="logo-icon"></div>
+          <div class="logo-text">
+            <span>AllTogether Academy</span>
+            <span>Study in Abroad</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#programs" class="active">Programs</a>
+          <a href="#placement">Abroad Placement</a>
+          <a href="#why">Why Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <span class="nav-cta-dot"></span>
+          <span>Book free counseling</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-pill">
+              <div class="hero-pill-dot"></div>
+              <span>Global study in abroad pathways</span>
+            </div>
+            <h1 class="hero-title">
+              <span>AllTogether Academy</span>
+              <span class="highlight">Study in Abroad</span>
+            </h1>
+            <p class="hero-subtitle">
+              Medicine, Artificial Intelligence Engineering, Engineering &amp; IT, Photography &amp; Cinematography,
+              Web Design with AI, Fashion Design, Pilot &amp; Aeronautics, Nursing and Abroad Placement support in
+              top European and global destinations.
+            </p>
+            <div class="hero-tags">
+              <span class="hero-tag">Medicine in Europe</span>
+              <span class="hero-tag">AI &amp; Engineering</span>
+              <span class="hero-tag">Creative &amp; Design</span>
+              <span class="hero-tag">Pilot &amp; Aeronautics</span>
+              <span class="hero-tag">Nursing &amp; Healthcare</span>
+            </div>
+            <div class="hero-actions">
+              <button class="btn-primary">Apply now</button>
+              <button class="btn-ghost">Book free consultation</button>
+            </div>
+            <div class="hero-meta">
+              <span><strong>1–to–1</strong> guidance for students &amp; parents</span>
+              <span><strong>End–to–end</strong> admission &amp; visa support</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-panel">
+              <div class="hero-panel-header">
+                <div class="hero-panel-dots">
+                  <div class="hero-panel-dot"></div>
+                  <div class="hero-panel-dot"></div>
+                  <div class="hero-panel-dot"></div>
+                </div>
+                <div class="hero-panel-label">/ AllTogether_Academy.ai</div>
+              </div>
+              <div class="hero-brain-orbit"></div>
+              <div class="hero-brain-core"></div>
+              <div class="hero-code-block">
+                <span class="code-comment">// Match students to programs abroad</span><br />
+                <span class="code-keyword">function</span> <span class="code-fn">buildFuture</span>(student) {<br />
+                &nbsp;&nbsp;<span class="code-keyword">const</span> interests =
+                <span class="code-str">["Medicine","AI","Engineering","Design","Aviation","Nursing"]</span>;<br />
+                &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-fn">AllTogetherAcademy</span>
+                .mapToGlobalCampus(student, interests);<br />
+                }<br />
+                <span class="code-comment">// Europe, UK, Canada, more…</span>
+              </div>
+              <div class="hero-floating-stat">
+                <strong>Multi‑field pathways</strong>
+                Medicine • AI • Engineering • Design • Aviation • Nursing
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS (LIGHT) -->
+    <section class="section-light" id="programs">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Programs</div>
+          <h2 class="section-title">Study in Abroad – choose your pathway</h2>
+          <p class="section-subtitle">
+            From Medicine in Europe to Artificial Intelligence Engineering, Aviation and creative fields,
+            AllTogether Academy guides you to the right university, country and program.
+          </p>
+        </div>
+
+        <div class="program-grid">
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Health &amp; Medicine</div>
+            <h3 class="program-title">Study Medicine in Europe</h3>
+            <p class="program-desc">
+              MBBS and medical degrees in European universities with English‑taught programs, modern hospitals
+              and international recognition.
+            </p>
+            <p class="program-meta">Pre‑medical guidance • Entrance exam support • Country &amp; university selection</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Artificial Intelligence</div>
+            <h3 class="program-title">Artificial Intelligence Engineering</h3>
+            <p class="program-desc">
+              Study AI, machine learning, data science and robotics in leading tech universities with industry
+             ‑grade labs and research.
+            </p>
+            <p class="program-meta">Bachelor &amp; Master options • Portfolio &amp; project support</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Engineering &amp; Technology</div>
+            <h3 class="program-title">Engineering &amp; IT</h3>
+            <p class="program-desc">
+              Mechanical, Civil, Electrical, Computer Science, Software Engineering and more, with strong links
+              to global industry.
+            </p>
+            <p class="program-meta">Internships • Co‑op opportunities • Future‑proof skillsets</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Creative Media</div>
+            <h3 class="program-title">Photography &amp; Cinematography</h3>
+            <p class="program-desc">
+              Visual storytelling, film production and photography programs that help you build a professional,
+              international portfolio.
+            </p>
+            <p class="program-meta">Studios • On‑location shoots • Portfolio mentoring</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Digital Design</div>
+            <h3 class="program-title">Web Design with AI</h3>
+            <p class="program-desc">
+              UX/UI, front‑end development and AI‑powered design tools to create the next generation of digital
+              experiences.
+            </p>
+            <p class="program-meta">Design systems • Code‑ready workflows • AI collaboration</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Fashion &amp; Luxury</div>
+            <h3 class="program-title">Fashion Design</h3>
+            <p class="program-desc">
+              Study fashion in style capitals, learning design, pattern‑making, branding and fashion business
+              with international exposure.
+            </p>
+            <p class="program-meta">Runway projects • Studio practice • Brand building</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Aviation</div>
+            <h3 class="program-title">Pilot &amp; Aeronautics</h3>
+            <p class="program-desc">
+              Professional pilot training and aeronautical engineering programs that follow international
+              aviation standards and regulations.
+            </p>
+            <p class="program-meta">Flight hours • Simulator training • Global pilot pathways</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Healthcare</div>
+            <h3 class="program-title">Nursing</h3>
+            <p class="program-desc">
+              High‑demand nursing programs with strong clinical practice and clear routes to global healthcare
+              careers.
+            </p>
+            <p class="program-meta">Clinical placements • Licensure guidance • Job market insight</p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-accent-bar"></div>
+            <div class="program-icon-pulse"></div>
+            <div class="program-chip">Career &amp; Placement</div>
+            <h3 class="program-title">Abroad Placement &amp; Career Support</h3>
+            <p class="program-desc">
+              CV and portfolio preparation, interview coaching, internship guidance and job placement support
+              after your studies abroad.
+            </p>
+            <p class="program-meta">Career mapping • Industry networking • Post‑study strategy</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEMENT (DARK) -->
+    <section class="section-dark" id="placement">
+      <div class="container">
+        <div class="two-col">
+          <div class="card-dark">
+            <div class="section-kicker">Abroad placement</div>
+            <h2 class="section-title">End‑to‑end support from first call to first job</h2>
+            <p class="hero-subtitle" style="max-width:none;">
+              AllTogether Academy doesn’t stop at admission. We support you and your family through every
+              critical step of studying and starting your career abroad.
+            </p>
+
+            <div class="steps">
+              <div class="step">
+                <div class="step-index">01</div>
+                <div>
+                  <strong>Profile &amp; country mapping</strong><br />
+                  We analyse your academic background, goals and budget and match you with suitable countries,
+                  universities and programs.
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-index">02</div>
+                <div>
+                  <strong>Application &amp; documents</strong><br />
+                  We help you prepare SOPs, recommendation letters, CV, portfolios and online applications for
+                  each university.
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-index">03</div>
+                <div>
+                  <strong>Visa, housing &amp; arrival</strong><br />
+                  Guidance for visa documents, appointments, accommodation search and your first days in a new
+                  city.
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-index">04</div>
+                <div>
+                  <strong>Internship &amp; job strategy</strong><br />
+                  Support for part‑time work rules, internships, networking and post‑study job planning in your
+                  destination country.
+                </div>
+              </div>
+            </div>
+
+            <div class="placement-metrics">
+              <div class="metric">
+                <strong>Multi‑field</strong>
+                Medicine • AI • Engineering • Creative • Aviation • Nursing
+              </div>
+              <div class="metric">
+                <strong>360° support</strong>
+                Counseling • Admission • Visa • Placement
+              </div>
+            </div>
+          </div>
+
+          <div class="card-dark" id="why">
+            <div class="section-kicker">Why AllTogether Academy</div>
+            <h2 class="section-title">One academy – many futures abroad</h2>
+            <p class="hero-subtitle" style="max-width:none;">
+              A single, trusted point for students who want serious, structured and transparent guidance for
+              studying and working abroad.
+            </p>
+
+            <div class="flow-label">Student journey blueprint</div>
+            <div class="flow-diagram">
+Student → { Profile + Dreams + Budget }
+
+  │
+  ├─► [AllTogether Academy]
+  │       • Counseling Session
+  │       • Country &amp; Program Mapping
+  │       • University Shortlist
+  │
+  ├─► Application &amp; Documents
+  │       • SOP · LOR · CV · Portfolio
+  │       • Deadlines &amp; Portals
+  │
+  ├─► Offer Letters &amp; Decisions
+  │       • Comparison &amp; Clarification
+  │
+  ├─► Visa &amp; Accommodation
+  │
+  └─► Arrival · Studies · Internship · First Job Abroad
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT / FOOTER -->
+  <section class="section-contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h3 class="contact-title">Let’s design your study abroad journey</h3>
+          <p class="contact-sub">
+            Tell us your field, preferred countries and timeline. Our team will respond with clear options and
+            next steps.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-label">Email</div>
+            <div class="contact-value">vazhisojan@gmail.com</div>
+            <div class="contact-value">mylenealltogetheracademy@gmail.com</div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-label">Phone / WhatsApp</div>
+            <div class="contact-value">France +33 662189587</div>
+             <div class="contact-value">India +91 90259 23829</div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-label">Base</div>
+            <div class="contact-value">Paris – Puducherry, India  –  Global study in abroad support</div>
+          </div>
+
+          <div class="contact-pill">
+            <div class="contact-pill-dot"></div>
+            <span>Book your 1:1 counseling session</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="contact-label">Fields we guide</div>
+          <div class="contact-value" style="margin-bottom:10px;">
+            Medicine · AI &amp; Engineering · IT · Photography &amp; Cinematography · Web Design with AI · Fashion
+            Design · Pilot &amp; Aeronautics · Nursing · Abroad Placement
+          </div>
+
+          <div class="contact-label">Ideal for</div>
+          <div class="contact-value">
+            Students, parents and working professionals who want structured, realistic and global pathways for
+            study and work abroad.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>© AllTogether Academy – Study in Abroad. All rights reserved.</span>
+        <span>Designed for multi‑field, high‑tech and creative futures.</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
